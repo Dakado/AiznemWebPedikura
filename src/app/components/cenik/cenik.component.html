@@ -1,0 +1,70 @@
+<div class="container px-2 px-sm-3 py-5 mt-4">
+    <div class="row section-leaflet px-2 py-4 px-sm-4 py-sm-4 p-md-5 rounded-4 shadow-sm position-relative overflow-hidden">
+        <div class="leaflet-decoration top-left"></div>
+        <div class="leaflet-decoration bottom-right"></div>
+
+        <div class="col-12 position-relative z-index-1">
+            <div class="text-center mb-5">
+                <h2 class="display-5 text-dark font-weight-bold" style="font-family: 'Poppins', serif;">Ceník Služeb</h2>
+                <div class="mx-auto bg-primary-custom" style="width: 80px; height: 3px;"></div>
+            </div>
+
+            <div class="row gx-2 gx-sm-4 gy-4">
+                <div class="col-md-6">
+                    <div class="card border-0 shadow-sm h-100 rounded-4 overflow-hidden">
+                        <div class="card-header bg-primary-custom text-white py-3 border-0">
+                            <h4 class="card-title mb-0 text-center text-white">Pedikúra</h4>
+                        </div>
+                        <div class="card-body px-2 px-sm-4 py-3 py-sm-4">
+                            <div *ngFor="let item of pedikura; let last = last" class="mb-4" [class.mb-0]="last">
+                                <div class="service-row d-flex justify-content-between mb-1">
+                                    <h6 class="service-label mb-0 fw-bold">{{ item.name }}</h6>
+                                    <span class="service-price fw-bold text-primary-custom">{{ item.price }}</span>
+                                </div>
+                                <small *ngIf="item.duration" class="text-muted d-block mb-2">{{ item.duration }}</small>
+                                <p *ngIf="item.description" class="small text-muted mb-0">{{ item.description }}</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-6 d-flex flex-column gap-4">
+                    <div class="card border-0 shadow-sm rounded-4 overflow-hidden">
+                        <div class="card-header bg-primary-custom text-white py-3 border-0">
+                            <h4 class="card-title mb-0 text-center text-white">Manikúra</h4>
+                        </div>
+                        <div class="card-body px-2 px-sm-4 py-3 py-sm-4">
+                            <div *ngFor="let item of manikura; let last = last" class="mb-3 border-bottom pb-2" [class.mb-0]="last" [class.border-bottom]="!last" [class.pb-2]="!last">
+                                <div class="service-row d-flex justify-content-between mb-1">
+                                    <h6 class="service-label mb-0 fw-bold">{{ item.name }}</h6>
+                                    <span class="service-price fw-bold text-primary-custom">{{ item.price }}</span>
+                                </div>
+                                <small *ngIf="item.duration" class="text-muted d-block mb-2">{{ item.duration }}</small>
+                                <p *ngIf="item.description" class="small text-muted mb-0">{{ item.description }}</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="card border-0 shadow-sm rounded-4 overflow-hidden">
+                        <div class="card-header bg-primary-custom text-white py-3 border-0">
+                            <h4 class="card-title mb-0 text-center text-white">Jednotlivé služby</h4>
+                        </div>
+                        <div class="card-body px-2 px-sm-4 py-3 py-sm-4">
+                            <ul class="list-unstyled mb-0">
+                                <li *ngFor="let item of individualServices; let last = last" class="service-row d-flex justify-content-between mb-2 border-bottom pb-2" [class.mb-0]="last" [class.border-bottom]="!last" [class.pb-2]="!last">
+                                    <span class="service-label text-muted" [class.small]="item.labelClass === 'small'">{{ item.name }}</span>
+                                    <span class="service-price fw-bold text-primary-custom">{{ item.price }}</span>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="text-center mt-5">
+                <p class="text-muted italic">Ceny jsou orientační a mohou se lišit dle náročnosti ošetření.</p>
+                <a routerLink="/" class="btn btn-outline-secondary rounded-pill mt-3">Zpět na úvod</a>
+            </div>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,24 @@
+<div class="container-fluid sticky-top bg-primary-custom shadow-sm">
+    <div class="container">
+        <nav class="navbar navbar-expand-lg navbar-dark p-0">
+            <a href="#" class="navbar-brand d-flex align-items-center">
+                <img src="/img/logo_bg.png" alt="Logo Pedikúra a manikúra Monika Aiznerová" class="me-2" style="height: 52px; width: auto; object-fit: contain;">
+                <h2 class="brand-title m-0 text-white font-weight-bold">Pedikúra Ďáblice</h2>
+            </a>
+            <button type="button" class="navbar-toggler ms-auto me-0" data-bs-toggle="collapse"
+                data-bs-target="#navbarCollapse">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarCollapse">
+                <div class="navbar-nav ms-auto">
+                    <a routerLink="/" routerLinkActive="active" [routerLinkActiveOptions]="{exact: true}" class="nav-item nav-link" data-bs-toggle="collapse" data-bs-target=".navbar-collapse.show">Úvod</a>
+                    <a routerLink="/cenik" routerLinkActive="active" class="nav-item nav-link" data-bs-toggle="collapse" data-bs-target=".navbar-collapse.show">Ceník</a>
+                    <a routerLink="/certifikace" routerLinkActive="active" class="nav-item nav-link" data-bs-toggle="collapse" data-bs-target=".navbar-collapse.show">Certifikace</a>
+                    <a routerLink="/fotogalerie" [class.active]="isSalonActive()" class="nav-item nav-link" data-bs-toggle="collapse" data-bs-target=".navbar-collapse.show">Salón</a>
+                    <a routerLink="/fotogalerie" fragment="ukazky-me-prace" [class.active]="isReferenceActive()" class="nav-item nav-link" data-bs-toggle="collapse" data-bs-target=".navbar-collapse.show">Reference</a>
+                    <a routerLink="./" fragment="contact" class="nav-item nav-link" data-bs-toggle="collapse" data-bs-target=".navbar-collapse.show">Kontakt</a>
+                </div>
+            </div>
+        </nav>
+    </div>
+</div>

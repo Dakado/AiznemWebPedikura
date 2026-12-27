@@ -1,0 +1,144 @@
+<div class="container py-5 mt-4">
+    <!-- Video intro -->
+    <div class="row justify-content-center mb-5 pb-4 border-bottom">
+        <div class="col-12 col-lg-8">
+            <div class="video-preview">
+                <iframe
+                    src="https://www.youtube.com/embed/RiUZCS3yeXE"
+                    title="Video ze salonu na YouTube"
+                    loading="lazy"
+                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                    allowfullscreen>
+                </iframe>
+            </div>
+        </div>
+    </div>
+
+    <!-- První sekce: Přístroj -->
+    <div class="row align-items-center mb-5 pb-4 border-bottom">
+        <div class="col-lg-6 mb-4 mb-lg-0">
+            <h2 class="mb-4 text-primary-custom" style="font-family: 'Poppins', serif;">Profesionální péče s přístrojem Hadewe Aurora Light</h2>
+            <p class="lead text-muted">
+                „Vaše nohy si zaslouží tu nejlepší péči. Při práci používám německý přístroj Hadewe Aurora Light, který díky vysokým otáčkám a integrovanému odsávání zajišťuje maximálně šetrné, ale přitom precizní ošetření kůže i nehtů. Metoda „za sucha“ je naprosto bezbolestná, vysoce hygienická a díky své šetrnosti je ideální volbou i pro diabetiky.“
+            </p>
+        </div>
+        <div class="col-lg-6">
+            <img src="/img/fotogalerie/pristroj.jpg" alt="Přístroj Hadewe Aurora Light" class="img-fluid rounded-4 shadow-sm gallery-feature-image">
+        </div>
+    </div>
+
+    <!-- Druhá sekce: Sterilizace -->
+    <div class="row align-items-center mb-5 pb-5">
+        <div class="col-lg-6 order-lg-2 mb-4 mb-lg-0">
+            <h2 class="mb-4 text-primary-custom" style="font-family: 'Poppins', serif;">Vaše bezpečí na prvním místě: Certifikovaná sterilizace</h2>
+            <p class="lead text-muted">
+                „Hygiena je pro mě základem každého ošetření. Pro zajištění stoprocentní čistoty nástrojů používám profesionální horkovzdušný sterilizátor Melag 75. Tento certifikovaný německý přístroj splňuje nejpřísnější zdravotnické normy a spolehlivě ničí veškeré choroboplodné zárodky.
+            </p>
+            <p class="lead text-muted">
+                Každý nástroj, který se dotkne vaší pokožky, prochází hloubkovou dezinfekcí a následným cyklem ve sterilizátoru. Ke mně tak můžete jít s naprostou důvěrou, že je o vás pečováno v maximálně bezpečném a sterilním prostředí.“
+            </p>
+        </div>
+        <div class="col-lg-6 order-lg-1">
+            <img src="/img/fotogalerie/sterilizace.jpg" alt="Sterilizátor Melag 75" class="img-fluid rounded-4 shadow-sm gallery-feature-image">
+        </div>
+    </div>
+
+    <!-- Fotogalerie: Ukázky mé práce (Před / Po) -->
+    <div id="ukazky-me-prace" class="row section-leaflet p-3 p-sm-4 p-md-5 rounded-4 shadow-sm position-relative overflow-hidden mt-5">
+        <div class="leaflet-decoration top-left"></div>
+        <div class="leaflet-decoration bottom-right"></div>
+        
+        <div class="col-12 position-relative z-index-1">
+            <div class="text-center mb-5">
+                <h2 class="display-6 text-dark font-weight-bold" style="font-family: 'Poppins', serif;">Ukázky mé práce</h2>
+                <div class="mx-auto bg-primary-custom" style="width: 80px; height: 3px;"></div>
+            </div>
+            
+            <!-- Galerie Grid (Páry Před a Po) -->
+            <div class="row g-4 justify-content-center">
+                <div class="col-md-6 col-lg-4" *ngFor="let pair of galleryPairs; let pairIdx = index">
+                    <div class="card border-0 shadow-sm rounded-4 overflow-hidden bg-white">
+                        <div class="card-body p-3">
+                            <div class="row g-2">
+                                <!-- Před -->
+                                <div class="col-6">
+                                    <div class="position-relative overflow-hidden rounded-3 shadow-sm" style="height: 220px;">
+                                        <a href="#" (click)="openLightbox(pairIdx * 2, $event)" class="d-block h-100 w-100">
+                                            <img [src]="pair.before" class="w-100 h-100" style="object-fit: cover; transition: transform 0.3s ease;" onmouseover="this.style.transform='scale(1.05)'" onmouseout="this.style.transform='scale(1)'" alt="Před zákrokem">
+                                            <span class="position-absolute top-0 start-0 bg-danger text-white px-2.5 py-1.5 small fw-bold rounded-bottom-end shadow-sm" style="font-size: 0.75rem; border-top-left-radius: 8px; border-bottom-right-radius: 8px;">
+                                                PŘED
+                                            </span>
+                                        </a>
+                                    </div>
+                                </div>
+                                
+                                <!-- Po -->
+                                <div class="col-6">
+                                    <div class="position-relative overflow-hidden rounded-3 shadow-sm" style="height: 220px;">
+                                        <a href="#" (click)="openLightbox(pairIdx * 2 + 1, $event)" class="d-block h-100 w-100">
+                                            <img [src]="pair.after" class="w-100 h-100" style="object-fit: cover; transition: transform 0.3s ease;" onmouseover="this.style.transform='scale(1.05)'" onmouseout="this.style.transform='scale(1)'" alt="Po zákroku">
+                                            <span class="position-absolute top-0 start-0 bg-success text-white px-2.5 py-1.5 small fw-bold rounded-bottom-end shadow-sm" style="font-size: 0.75rem; border-top-left-radius: 8px; border-bottom-right-radius: 8px;">
+                                                PO
+                                            </span>
+                                        </a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="text-center mt-5">
+                <p class="text-muted italic" *ngIf="galleryImages.length === 0">Zatím zde nejsou žádné další fotografie.</p>
+                <p class="text-muted italic" *ngIf="galleryImages.length > 0">Další fotografie budou postupně přibývat.</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Lightbox Overlay -->
+<div *ngIf="isLightboxOpen" 
+     class="position-fixed top-0 start-0 w-100 h-100 d-flex justify-content-center align-items-center" 
+     style="background-color: rgba(0, 0, 0, 0.95); z-index: 9999;" 
+     (click)="closeLightbox()">
+    
+    <!-- Close Button -->
+    <button class="btn btn-link position-absolute top-0 end-0 m-3 text-white text-decoration-none" 
+            style="font-size: 2rem; z-index: 10000;" 
+            (click)="closeLightbox()">
+        <i class="fa fa-times"></i>
+    </button>
+
+    <!-- Prev Button -->
+    <button *ngIf="galleryImages.length > 1"
+            class="btn btn-link position-absolute top-50 start-0 translate-middle-y ms-2 ms-md-4 text-white text-decoration-none" 
+            style="font-size: 2rem; z-index: 10000;" 
+            (click)="prevImage($event)">
+        <i class="fa fa-chevron-left"></i>
+    </button>
+
+    <!-- Image Container with Subtitles -->
+    <div class="d-flex flex-column align-items-center justify-content-center" (click)="$event.stopPropagation()">
+        <img [src]="galleryImages[currentImageIndex]" 
+             class="img-fluid rounded shadow-lg" 
+             style="max-height: 75vh; max-width: 90vw; object-fit: contain; box-shadow: 0 0 30px rgba(0,0,0,0.8);">
+             
+        <div class="text-center mt-3 text-white" style="font-family: 'Poppins', serif; max-width: 80vw;">
+            <span class="badge px-3 py-1.5 fs-6 mb-2 d-inline-block" [ngClass]="currentImageIndex % 2 === 0 ? 'bg-danger' : 'bg-success'">
+                {{ getLightboxSubtitle() }}
+            </span>
+            <div class="text-muted small">
+                {{ currentImageIndex + 1 }} / {{ galleryImages.length }}
+            </div>
+        </div>
+    </div>
+
+    <!-- Next Button -->
+    <button *ngIf="galleryImages.length > 1"
+            class="btn btn-link position-absolute top-50 end-0 translate-middle-y me-2 me-md-4 text-white text-decoration-none" 
+            style="font-size: 2rem; z-index: 10000;" 
+            (click)="nextImage($event)">
+        <i class="fa fa-chevron-right"></i>
+    </button>
+</div>
